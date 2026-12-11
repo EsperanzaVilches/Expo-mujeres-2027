@@ -1,1 +1,1691 @@
 
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#56316F">
+  <title>Exposición | Gabinete Numismático UC</title>
+
+  <!-- TIPOGRAFÍAS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* =========================================
+       1. IDENTIDAD VISUAL
+    ========================================= */
+
+    :root {
+      --purpura: #56316F;
+      --malva: #80618F;
+      --lavanda: #E9E2ED;
+      --marfil: #F8F7F5;
+      --blanco: #FFFFFF;
+      --texto: #242126;
+      --gris: #77717A;
+      --borde: #DDD5E2;
+      --serif: "EB Garamond", Georgia, serif;
+      --sans: "Lato", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--marfil);
+      color: var(--texto);
+      font-family: var(--sans);
+      line-height: 1.6;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =========================================
+       2. ELEMENTOS GENERALES
+    ========================================= */
+
+    .screen {
+      display: none;
+      min-height: 100vh;
+      animation: aparecer 0.45s ease both;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes aparecer {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .serif {
+      font-family: var(--serif);
+      font-weight: 500;
+    }
+
+    .eyebrow {
+      color: var(--malva);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .primary-button,
+    .secondary-button {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.5rem;
+      min-height: 46px;
+      padding: 0.75rem 1.4rem;
+      border-radius: 8px;
+      font-weight: 700;
+      transition: transform 0.2s ease, box-shadow 0.2s ease,
+                  background 0.2s ease;
+    }
+
+    .primary-button {
+      border: 1px solid var(--purpura);
+      background: var(--purpura);
+      color: white;
+      box-shadow: 0 4px 12px rgba(36, 33, 38, 0.12);
+    }
+
+    .secondary-button {
+      border: 1px solid var(--borde);
+      background: white;
+      color: var(--purpura);
+    }
+
+    .primary-button:hover,
+    .secondary-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(36, 33, 38, 0.13);
+    }
+
+    .primary-button:active,
+    .secondary-button:active {
+      transform: scale(0.98);
+    }
+
+    button:focus-visible,
+    a:focus-visible {
+      outline: 3px solid var(--malva);
+      outline-offset: 4px;
+    }
+
+    .institutional-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem clamp(1rem, 5vw, 4rem);
+      border-bottom: 1px solid var(--borde);
+      background: white;
+    }
+
+    .institutional-header img {
+      width: 115px;
+      max-height: 48px;
+      object-fit: contain;
+      object-position: left center;
+    }
+
+    .institutional-name {
+      padding-left: 1rem;
+      border-left: 1px solid var(--borde);
+      color: var(--gris);
+      font-size: 0.78rem;
+      line-height: 1.4;
+    }
+
+    .page-content {
+      width: min(1100px, 90%);
+      margin: 0 auto;
+      padding: 3rem 0 5rem;
+    }
+
+    .page-heading {
+      max-width: 760px;
+      margin-bottom: 2.5rem;
+    }
+
+    .page-heading h1 {
+      margin: 0.35rem 0 0.5rem;
+      color: var(--purpura);
+      font-family: var(--serif);
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 500;
+      line-height: 1.05;
+    }
+
+    .page-heading p {
+      max-width: 650px;
+      color: var(--gris);
+    }
+
+    .intro-text {
+      max-width: 720px;
+      margin-bottom: 2rem;
+      font-size: 1.05rem;
+    }
+
+    .back-button {
+      margin-bottom: 2rem;
+    }
+
+    .bottom-back {
+      margin-top: 3rem;
+    }
+
+    .institutional-footer {
+      padding: 2rem 1rem;
+      border-top: 1px solid var(--borde);
+      color: var(--gris);
+      text-align: center;
+      font-size: 0.8rem;
+    }
+
+    /* =========================================
+       3. PORTADA
+    ========================================= */
+
+    #cover {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background:
+        linear-gradient(rgba(86, 49, 111, 0.78), rgba(86, 49, 111, 0.78)),
+        url("imagenes/FOTO-PORTADA-AQUI.jpg") center / cover no-repeat,
+        var(--purpura);
+      color: white;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    #cover.active {
+      display: flex;
+    }
+
+    #cover.fade-out {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.65s ease;
+    }
+
+    .cover-content {
+      width: min(850px, 88%);
+      padding: 2rem 0;
+    }
+
+    .cover-institution {
+      margin-bottom: 2.5rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .cover-content h1 {
+      margin-bottom: 1rem;
+      font-family: var(--serif);
+      font-size: clamp(3.5rem, 10vw, 7rem);
+      font-weight: 400;
+      line-height: 0.95;
+    }
+
+    .cover-welcome {
+      margin: 1.5rem 0 2rem;
+      font-family: var(--serif);
+      font-size: clamp(1.2rem, 3vw, 1.7rem);
+      font-style: italic;
+    }
+
+    .cover-button {
+      border: 1px solid white;
+      background: white;
+      color: var(--purpura);
+    }
+
+    .cover-hint {
+      margin-top: 1.3rem;
+      font-size: 0.75rem;
+      opacity: 0.85;
+    }
+
+    /* =========================================
+       4. MENÚ PRINCIPAL
+    ========================================= */
+
+    #menu {
+      background: var(--marfil);
+    }
+
+    .menu-branding {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.4rem clamp(1rem, 5vw, 4rem);
+      background: white;
+      border-bottom: 1px solid var(--borde);
+    }
+
+    .menu-branding img {
+      width: 135px;
+      max-height: 55px;
+      object-fit: contain;
+      object-position: left center;
+    }
+
+    .menu-branding p {
+      color: var(--gris);
+      font-size: 0.8rem;
+      text-align: right;
+    }
+
+    .menu-content {
+      width: min(1100px, 90%);
+      margin: auto;
+      padding: 4rem 0;
+    }
+
+    .menu-content h1 {
+      color: var(--purpura);
+      font-family: var(--serif);
+      font-size: clamp(2.8rem, 6vw, 4.2rem);
+      font-weight: 500;
+      line-height: 1;
+    }
+
+    .menu-subtitle {
+      margin: 0.8rem 0 2.5rem;
+      color: var(--gris);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .menu-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      min-height: 120px;
+      padding: 1.2rem;
+      border: 1px solid var(--borde);
+      border-radius: 10px;
+      background: white;
+      color: var(--texto);
+      text-align: left;
+      transition: transform 0.2s ease, border-color 0.2s ease,
+                  box-shadow 0.2s ease;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--malva);
+      box-shadow: 0 7px 20px rgba(36, 33, 38, 0.07);
+    }
+
+    .menu-number {
+      position: absolute;
+      top: 0.7rem;
+      right: 0.9rem;
+      color: #B7A9C0;
+      font-size: 0.7rem;
+    }
+
+    .menu-icon {
+      display: grid;
+      width: 45px;
+      height: 45px;
+      flex-shrink: 0;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--lavanda);
+      color: var(--purpura);
+      font-size: 1.3rem;
+    }
+
+    .menu-card strong {
+      display: block;
+      padding-right: 0.6rem;
+      color: var(--purpura);
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      font-weight: 600;
+      line-height: 1.1;
+    }
+
+    .menu-card small {
+      display: block;
+      margin-top: 0.35rem;
+      color: var(--gris);
+      font-size: 0.75rem;
+    }
+
+    /* =========================================
+       5. GALERÍAS Y FICHAS
+    ========================================= */
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .gallery-card {
+      overflow: hidden;
+      border: 1px solid var(--borde);
+      border-radius: 8px;
+      background: white;
+    }
+
+    .gallery-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      background: var(--lavanda);
+    }
+
+    .gallery-card-content {
+      padding: 1rem;
+    }
+
+    .gallery-card h3 {
+      margin-bottom: 0.5rem;
+      color: var(--purpura);
+      font-family: var(--serif);
+      font-size: 1.4rem;
+      font-weight: 600;
+    }
+
+    .gallery-card p {
+      margin-bottom: 1rem;
+      color: var(--gris);
+      font-size: 0.85rem;
+    }
+
+    .detail-panel {
+      margin-top: 2rem;
+      padding: 1.5rem;
+      border: 1px solid var(--borde);
+      border-radius: 8px;
+      background: white;
+    }
+
+    .detail-panel img {
+      width: 100%;
+      max-height: 450px;
+      margin: 1rem 0;
+      object-fit: contain;
+      background: var(--lavanda);
+    }
+
+    .detail-panel h2 {
+      color: var(--purpura);
+      font-family: var(--serif);
+      font-size: 2rem;
+    }
+
+    /* =========================================
+       6. ¿SABÍAS QUE...? - TARJETAS GIRATORIAS
+    ========================================= */
+
+    .facts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.2rem;
+    }
+
+    .fact-card {
+      min-height: 270px;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .fact-inner {
+      position: relative;
+      width: 100%;
+      height: 270px;
+      transform-style: preserve-3d;
+      transition: transform 0.65s ease;
+    }
+
+    .fact-card.is-flipped .fact-inner {
+      transform: rotateY(180deg);
+    }
+
+    .fact-front,
+    .fact-back {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+      border: 1px solid var(--borde);
+      border-radius: 8px;
+      background: white;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .fact-front img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      background: var(--lavanda);
+    }
+
+    .fact-front p {
+      padding: 0.8rem;
+      color: var(--purpura);
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      text-align: center;
+    }
+
+    .fact-back {
+      padding: 1.3rem;
+      transform: rotateY(180deg);
+      background: var(--purpura);
+      color: white;
+    }
+
+    .fact-back h3 {
+      margin-bottom: 0.6rem;
+      font-family: var(--serif);
+      font-size: 1.5rem;
+    }
+
+    .fact-back p {
+      font-size: 0.9rem;
+    }
+
+    /* =========================================
+       7. TRIVIA
+    ========================================= */
+
+    .quiz-box {
+      max-width: 720px;
+      padding: 2rem;
+      border: 1px solid var(--borde);
+      border-radius: 10px;
+      background: white;
+    }
+
+    .quiz-progress {
+      height: 7px;
+      margin: 0.8rem 0 2rem;
+      overflow: hidden;
+      border-radius: 10px;
+      background: var(--lavanda);
+    }
+
+    .quiz-progress-bar {
+      width: 0%;
+      height: 100%;
+      background: var(--purpura);
+      transition: width 0.3s ease;
+    }
+
+    .quiz-question {
+      margin-bottom: 1.5rem;
+      color: var(--purpura);
+      font-family: var(--serif);
+      font-size: 1.8rem;
+      line-height: 1.2;
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: 0.7rem;
+    }
+
+    .quiz-option {
+      padding: 0.9rem 1rem;
+      border: 1px solid var(--borde);
+      border-radius: 7px;
+      background: white;
+      color: var(--texto);
+      text-align: left;
+    }
+
+    .quiz-option:hover:not(:disabled) {
+      border-color: var(--malva);
+      background: var(--lavanda);
+    }
+
+    .quiz-option:disabled {
+      cursor: default;
+      opacity: 0.8;
+    }
+
+    .quiz-option.correct {
+      border-color: #54815C;
+      background: #EEF5EF;
+    }
+
+    .quiz-option.incorrect {
+      border-color: #A45A5A;
+      background: #F8EEEE;
+    }
+
+    .quiz-feedback {
+      min-height: 60px;
+      margin: 1rem 0;
+      color: var(--gris);
+    }
+
+    .quiz-result {
+      text-align: center;
+    }
+
+    .quiz-result h2 {
+      margin-bottom: 0.7rem;
+      color: var(--purpura);
+      font-family: var(--serif);
+      font-size: 2.5rem;
+    }
+
+    /* =========================================
+       8. LÍNEA DE TIEMPO
+    ========================================= */
+
+    .timeline {
+      position: relative;
+      max-width: 800px;
+      margin-left: 0.5rem;
+      padding-left: 2rem;
+      border-left: 2px solid var(--borde);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 2rem;
+    }
+
+    .timeline-item::before {
+      position: absolute;
+      top: 0.3rem;
+      left: -2.48rem;
+      width: 13px;
+      height: 13px;
+      border: 3px solid var(--marfil);
+      border-radius: 50%;
+      background: var(--purpura);
+      content: "";
+    }
+
+    .timeline-date {
+      color: var(--malva);
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .timeline-item h3 {
+      color: var(--purpura);
+      font-family: var(--serif);
+      font-size: 1.5rem;
+    }
+
+    .timeline-more {
+      margin-top: 0.5rem;
+      padding: 0.5rem 0;
+      border: 0;
+      background: transparent;
+      color: var(--purpura);
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    .timeline-extra {
+      margin-top: 0.7rem;
+      padding: 1rem;
+      border-left: 3px solid var(--malva);
+      background: white;
+    }
+
+    /* =========================================
+       9. CONTENIDO INSTITUCIONAL
+    ========================================= */
+
+    .institutional-card {
+      max-width: 760px;
+      padding: 2rem;
+      border: 1px solid var(--borde);
+      border-radius: 8px;
+      background: white;
+    }
+
+    .institutional-card h2 {
+      margin-bottom: 0.7rem;
+      color: var(--purpura);
+      font-family: var(--serif);
+      font-size: 1.7rem;
+    }
+
+    /* =========================================
+       10. RESPONSIVE
+    ========================================= */
+
+    @media (max-width: 850px) {
+      .menu-grid,
+      .gallery-grid,
+      .facts-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 560px) {
+      .menu-grid,
+      .gallery-grid,
+      .facts-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.7rem;
+      }
+
+      .menu-card {
+        min-height: 125px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+        padding: 0.9rem;
+      }
+
+      .menu-card strong {
+        font-size: 1.15rem;
+      }
+
+      .menu-card small {
+        font-size: 0.68rem;
+      }
+
+      .menu-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 1rem;
+      }
+
+      .page-content {
+        padding-top: 2rem;
+      }
+
+      .quiz-box {
+        padding: 1.2rem;
+      }
+
+      .institutional-name {
+        font-size: 0.68rem;
+      }
+
+      .menu-branding img {
+        width: 100px;
+      }
+
+      .gallery-card-content {
+        padding: 0.7rem;
+      }
+
+      .gallery-card h3 {
+        font-size: 1.15rem;
+      }
+
+      .fact-front p {
+        font-size: 1.05rem;
+      }
+
+      .fact-back {
+        padding: 0.8rem;
+      }
+
+      .fact-back h3 {
+        font-size: 1.2rem;
+      }
+
+      .fact-back p {
+        font-size: 0.78rem;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .menu-grid,
+      .gallery-grid,
+      .facts-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- =========================================
+       PANTALLA 1: PORTADA
+       Reemplazar FOTO-PORTADA-AQUI.jpg
+  ========================================== -->
+
+  <section id="cover" class="screen active" aria-label="Portada de la exposición">
+    <div class="cover-content">
+      <p class="cover-institution">
+        Gabinete Numismático UC · Biblioteca San Joaquín
+      </p>
+
+      <!-- REEMPLAZAR POR EL TÍTULO DEFINITIVO -->
+      <h1>Título de la exposición</h1>
+
+      <!-- REEMPLAZAR POR LA FRASE DE BIENVENIDA -->
+      <p class="cover-welcome">
+        Una invitación a descubrir nuevas historias.
+      </p>
+
+      <button class="primary-button cover-button" id="enterButton">
+        Descubrir exposición →
+      </button>
+
+      <p class="cover-hint">También puedes tocar la pantalla para entrar</p>
+    </div>
+  </section>
+
+
+  <!-- =========================================
+       PANTALLA 2: MENÚ PRINCIPAL
+  ========================================== -->
+
+  <section id="menu" class="screen">
+
+    <header class="menu-branding">
+      <!-- REEMPLAZAR POR EL ARCHIVO OFICIAL DEL LOGO UC -->
+      <img src="imagenes/LOGO-UC-AQUI.svg" alt="Pontificia Universidad Católica de Chile">
+
+      <p>
+        Gabinete Numismático UC<br>
+        Biblioteca San Joaquín
+      </p>
+    </header>
+
+    <main class="menu-content">
+      <p class="eyebrow">Exposición temporal</p>
+      <h1>Explora la exposición</h1>
+      <p class="menu-subtitle">
+        Recorre sus historias, conoce a sus protagonistas y descubre sus piezas.
+      </p>
+
+      <nav class="menu-grid" aria-label="Secciones de la exposición">
+
+        <button class="menu-card" data-screen="curatorial">
+          <span class="menu-number">01</span>
+          <span class="menu-icon" aria-hidden="true">✧</span>
+          <span>
+            <strong>Texto curatorial</strong>
+            <small>La propuesta de la exposición</small>
+          </span>
+        </button>
+
+        <button class="menu-card" data-screen="context">
+          <span class="menu-number">02</span>
+          <span class="menu-icon" aria-hidden="true">◷</span>
+          <span>
+            <strong>Contexto histórico</strong>
+            <small>El mundo y su época</small>
+          </span>
+        </button>
+
+        <button class="menu-card" data-screen="objects">
+          <span class="menu-number">03</span>
+          <span class="menu-icon" aria-hidden="true">▧</span>
+          <span>
+            <strong>Piezas en exposición</strong>
+            <small>Objetos, documentos e historias</small>
+          </span>
+        </button>
+
+        <button class="menu-card" data-screen="characters">
+          <span class="menu-number">04</span>
+          <span class="menu-icon" aria-hidden="true">♙</span>
+          <span>
+            <strong>Personajes y videos</strong>
+            <small>Conoce a sus protagonistas</small>
+          </span>
+        </button>
+
+        <button class="menu-card" data-screen="facts">
+          <span class="menu-number">05</span>
+          <span class="menu-icon" aria-hidden="true">✳</span>
+          <span>
+            <strong>¿Sabías que...?</strong>
+            <small>Datos para descubrir</small>
+          </span>
+        </button>
+
+        <button class="menu-card" data-screen="quiz">
+          <span class="menu-number">06</span>
+          <span class="menu-icon" aria-hidden="true">?</span>
+          <span>
+            <strong>Trivia y juegos</strong>
+            <small>Pon a prueba lo aprendido</small>
+          </span>
+        </button>
+
+        <button class="menu-card" data-screen="timeline">
+          <span class="menu-number">07</span>
+          <span class="menu-icon" aria-hidden="true">↗</span>
+          <span>
+            <strong>Línea de tiempo</strong>
+            <small>Fechas y acontecimientos</small>
+          </span>
+        </button>
+
+        <button class="menu-card" data-screen="about">
+          <span class="menu-number">08</span>
+          <span class="menu-icon" aria-hidden="true">⌂</span>
+          <span>
+            <strong>Quiénes somos</strong>
+            <small>Conoce al equipo y la institución</small>
+          </span>
+        </button>
+
+      </nav>
+    </main>
+
+    <footer class="institutional-footer">
+      Gabinete Numismático UC · Biblioteca San Joaquín · Sistema de Bibliotecas UC
+    </footer>
+  </section>
+
+
+  <!-- =========================================
+       PLANTILLA GENERAL DE SECCIONES
+  ========================================== -->
+
+  <!-- 01. TEXTO CURATORIAL -->
+  <section id="curatorial" class="screen">
+    <header class="institutional-header">
+      <img src="imagenes/LOGO-UC-AQUI.svg" alt="Pontificia Universidad Católica de Chile">
+      <p class="institutional-name">Gabinete Numismático UC<br>Biblioteca San Joaquín</p>
+    </header>
+
+    <main class="page-content">
+      <button class="secondary-button back-button" data-menu>← Volver al menú</button>
+
+      <div class="page-heading">
+        <p class="eyebrow">01 · La exposición</p>
+        <h1>Texto curatorial</h1>
+        <p>Una introducción a las ideas que dan forma a esta exposición.</p>
+      </div>
+
+      <!-- REEMPLAZAR POR TEXTO CURATORIAL DEFINITIVO -->
+      <div class="intro-text">
+        <p>[Aquí irá el texto curatorial de la exposición. Puedes dividirlo en varios párrafos.]</p>
+      </div>
+
+      <button class="secondary-button bottom-back" data-menu>← Volver al menú principal</button>
+    </main>
+
+    <footer class="institutional-footer">Sistema de Bibliotecas UC</footer>
+  </section>
+
+
+  <!-- 02. CONTEXTO HISTÓRICO -->
+  <section id="context" class="screen">
+    <header class="institutional-header">
+      <img src="imagenes/LOGO-UC-AQUI.svg" alt="Pontificia Universidad Católica de Chile">
+      <p class="institutional-name">Gabinete Numismático UC<br>Biblioteca San Joaquín</p>
+    </header>
+
+    <main class="page-content">
+      <button class="secondary-button back-button" data-menu>← Volver al menú</button>
+
+      <div class="page-heading">
+        <p class="eyebrow">02 · Una época</p>
+        <h1>Contexto histórico</h1>
+        <p>Conoce los acontecimientos y procesos que ayudan a comprender esta historia.</p>
+      </div>
+
+      <!-- REEMPLAZAR POR CONTENIDO HISTÓRICO -->
+      <div class="intro-text">
+        <p>[Aquí irá el texto de contexto histórico.]</p>
+        <br>
+        <p>[Puedes agregar subtítulos, fotografías, documentos y otros recursos.]</p>
+      </div>
+
+      <button class="secondary-button bottom-back" data-menu>← Volver al menú principal</button>
+    </main>
+
+    <footer class="institutional-footer">Sistema de Bibliotecas UC</footer>
+  </section>
+
+
+  <!-- 03. PIEZAS EN EXPOSICIÓN -->
+  <section id="objects" class="screen">
+    <header class="institutional-header">
+      <img src="imagenes/LOGO-UC-AQUI.svg" alt="Pontificia Universidad Católica de Chile">
+      <p class="institutional-name">Gabinete Numismático UC<br>Biblioteca San Joaquín</p>
+    </header>
+
+    <main class="page-content">
+      <button class="secondary-button back-button" data-menu>← Volver al menú</button>
+
+      <div class="page-heading">
+        <p class="eyebrow">03 · Colección</p>
+        <h1>Piezas en exposición</h1>
+        <p>Explora los objetos y documentos que forman parte de esta muestra.</p>
+      </div>
+
+      <div class="gallery-grid" id="objectGallery">
+
+        <!-- MODELO DE PIEZA. DUPLICAR ESTE BLOQUE PARA AGREGAR MÁS -->
+        <article class="gallery-card">
+          <img src="imagenes/PIEZA-01-AQUI.jpg" alt="Fotografía de la pieza 1">
+          <div class="gallery-card-content">
+            <h3>Nombre de la pieza 1</h3>
+            <p>Breve presentación de la pieza.</p>
+            <button class="secondary-button" data-object="0">Conocer más</button>
+          </div>
+        </article>
+
+        <article class="gallery-card">
+          <img src="imagenes/PIEZA-02-AQUI.jpg" alt="Fotografía de la pieza 2">
+          <div class="gallery-card-content">
+            <h3>Nombre de la pieza 2</h3>
+            <p>Breve presentación de la pieza.</p>
+            <button class="secondary-button" data-object="1">Conocer más</button>
+          </div>
+        </article>
+
+        <article class="gallery-card">
+          <img src="imagenes/PIEZA-03-AQUI.jpg" alt="Fotografía de la pieza 3">
+          <div class="gallery-card-content">
+            <h3>Nombre de la pieza 3</h3>
+            <p>Breve presentación de la pieza.</p>
+            <button class="secondary-button" data-object="2">Conocer más</button>
+          </div>
+        </article>
+
+      </div>
+
+      <div id="objectDetail" class="detail-panel hidden" tabindex="-1">
+        <button class="secondary-button" id="closeObjectDetail">← Volver a las piezas</button>
+        <div id="objectDetailContent"></div>
+      </div>
+
+      <button class="secondary-button bottom-back" data-menu>← Volver al menú principal</button>
+    </main>
+
+    <footer class="institutional-footer">Sistema de Bibliotecas UC</footer>
+  </section>
+
+
+  <!-- 04. PERSONAJES Y VIDEOS -->
+  <section id="characters" class="screen">
+    <header class="institutional-header">
+      <img src="imagenes/LOGO-UC-AQUI.svg" alt="Pontificia Universidad Católica de Chile">
+      <p class="institutional-name">Gabinete Numismático UC<br>Biblioteca San Joaquín</p>
+    </header>
+
+    <main class="page-content">
+      <button class="secondary-button back-button" data-menu>← Volver al menú</button>
+
+      <div class="page-heading">
+        <p class="eyebrow">04 · Protagonistas</p>
+        <h1>Personajes y videos</h1>
+        <p>Descubre las historias de las personas que forman parte de esta exposición.</p>
+      </div>
+
+      <div class="gallery-grid">
+
+        <!-- MODELO DE PERSONAJE -->
+        <article class="gallery-card">
+          <img src="imagenes/PERSONAJE-01-AQUI.jpg" alt="Retrato del personaje 1">
+          <div class="gallery-card-content">
+            <h3>Nombre del personaje 1</h3>
+            <p>Breve identificación.</p>
+            <button class="secondary-button" data-character="0">Conocer su historia</button>
+          </div>
+        </article>
+
+        <article class="gallery-card">
+          <img src="imagenes/PERSONAJE-02-AQUI.jpg" alt="Retrato del personaje 2">
+          <div class="gallery-card-content">
+            <h3>Nombre del personaje 2</h3>
+            <p>Breve identificación.</p>
+            <button class="secondary-button" data-character="1">Conocer su historia</button>
+          </div>
+        </article>
+
+      </div>
+
+      <div id="characterDetail" class="detail-panel hidden" tabindex="-1">
+        <button class="secondary-button" id="closeCharacterDetail">← Volver a los personajes</button>
+        <div id="characterDetailContent"></div>
+      </div>
+
+      <!-- FUTURO: AQUÍ SE PODRÁ INTEGRAR UNA EXPERIENCIA 3D U OCULUS -->
+
+      <button class="secondary-button bottom-back" data-menu>← Volver al menú principal</button>
+    </main>
+
+    <footer class="institutional-footer">Sistema de Bibliotecas UC</footer>
+  </section>
+
+
+  <!-- 05. ¿SABÍAS QUE...? -->
+  <section id="facts" class="screen">
+    <header class="institutional-header">
+      <img src="imagenes/LOGO-UC-AQUI.svg" alt="Pontificia Universidad Católica de Chile">
+      <p class="institutional-name">Gabinete Numismático UC<br>Biblioteca San Joaquín</p>
+    </header>
+
+    <main class="page-content">
+      <button class="secondary-button back-button" data-menu>← Volver al menú</button>
+
+      <div class="page-heading">
+        <p class="eyebrow">05 · Curiosidades</p>
+        <h1>¿Sabías que...?</h1>
+        <p>Selecciona una tarjeta para descubrir un dato interesante.</p>
+      </div>
+
+      <div class="facts-grid" id="factsGrid">
+
+        <!-- MODELO DE TARJETA. DUPLICAR PARA AGREGAR MÁS -->
+        <button class="fact-card" aria-label="Descubrir dato curioso 1" aria-pressed="false">
+          <span class="fact-inner">
+            <span class="fact-front">
+              <img src="imagenes/DATO-01-AQUI.jpg" alt="">
+              <span class="fact-front p">¿Sabías que...?<br>Descubre más</span>
+            </span>
+            <span class="fact-back">
+              <span>
+                <strong class="serif">Un dato sorprendente</strong>
+                <span>Aquí irá la explicación del dato histórico.</span>
+              </span>
+            </span>
+          </span>
+        </button>
+
+        <button class="fact-card" aria-label="Descubrir dato curioso 2" aria-pressed="false">
+          <span class="fact-inner">
+            <span class="fact-front">
+              <img src="imagenes/DATO-02-AQUI.jpg" alt="">
+              <span class="fact-front p">¿Sabías que...?<br>Descubre más</span>
+            </span>
+            <span class="fact-back">
+              <span>
+                <strong class="serif">Una historia poco conocida</strong>
+                <span>Aquí irá la explicación del dato histórico.</span>
+              </span>
+            </span>
+          </span>
+        </button>
+
+        <button class="fact-card" aria-label="Descubrir dato curioso 3" aria-pressed="false">
+          <span class="fact-inner">
+            <span class="fact-front">
+              <img src="imagenes/DATO-03-AQUI.jpg" alt="">
+              <span class="fact-front p">¿Sabías que...?<br>Descubre más</span>
+            </span>
+            <span class="fact-back">
+              <span>
+                <strong class="serif">Un detalle inesperado</strong>
+                <span>Aquí irá la explicación del dato histórico.</span>
+              </span>
+            </span>
+          </span>
+        </button>
+
+      </div>
+
+      <button class="secondary-button bottom-back" data-menu>← Volver al menú principal</button>
+    </main>
+
+    <footer class="institutional-footer">Sistema de Bibliotecas UC</footer>
+  </section>
+
+
+  <!-- 06. TRIVIA Y JUEGOS -->
+  <section id="quiz" class="screen">
+    <header class="institutional-header">
+      <img src="imagenes/LOGO-UC-AQUI.svg" alt="Pontificia Universidad Católica de Chile">
+      <p class="institutional-name">Gabinete Numismático UC<br>Biblioteca San Joaquín</p>
+    </header>
+
+    <main class="page-content">
+      <button class="secondary-button back-button" data-menu>← Volver al menú</button>
+
+      <div class="page-heading">
+        <p class="eyebrow">06 · Pon a prueba tus conocimientos</p>
+        <h1>Trivia y juegos</h1>
+        <p>Responde las preguntas y descubre cuánto aprendiste.</p>
+      </div>
+
+      <div class="quiz-box" id="quizBox">
+        <div id="quizGame">
+          <p class="eyebrow" id="quizCounter">Pregunta 1 de 5</p>
+          <div class="quiz-progress">
+            <div class="quiz-progress-bar" id="quizProgress"></div>
+          </div>
+          <h2 class="quiz-question" id="quizQuestion">Pregunta de ejemplo</h2>
+          <div class="quiz-options" id="quizOptions"></div>
+          <p class="quiz-feedback" id="quizFeedback" aria-live="polite"></p>
+          <button class="primary-button hidden" id="nextQuestion">Siguiente pregunta →</button>
+        </div>
+
+        <div class="quiz-result hidden" id="quizResult">
+          <p class="eyebrow">Tu resultado</p>
+          <h2 id="resultScore">0 de 5 respuestas correctas</h2>
+          <p id="resultMessage"></p>
+          <br>
+          <button class="primary-button" id="restartQuiz">Volver a jugar</button>
+        </div>
+      </div>
+
+      <button class="secondary-button bottom-back" data-menu>← Volver al menú principal</button>
+    </main>
+
+    <footer class="institutional-footer">Sistema de Bibliotecas UC</footer>
+  </section>
+
+
+  <!-- 07. LÍNEA DE TIEMPO -->
+  <section id="timeline" class="screen">
+    <header class="institutional-header">
+      <img src="imagenes/LOGO-UC-AQUI.svg" alt="Pontificia Universidad Católica de Chile">
+      <p class="institutional-name">Gabinete Numismático UC<br>Biblioteca San Joaquín</p>
+    </header>
+
+    <main class="page-content">
+      <button class="secondary-button back-button" data-menu>← Volver al menú</button>
+
+      <div class="page-heading">
+        <p class="eyebrow">07 · Cronología</p>
+        <h1>Línea de tiempo</h1>
+        <p>Recorre los principales acontecimientos en orden cronológico.</p>
+      </div>
+
+      <div class="timeline">
+
+        <!-- MODELO DE ACONTECIMIENTO. DUPLICAR PARA AGREGAR MÁS -->
+        <article class="timeline-item">
+          <p class="timeline-date">AÑO / FECHA</p>
+          <h3>Nombre del acontecimiento</h3>
+          <p>Breve descripción del acontecimiento.</p>
+          <button class="timeline-more" aria-expanded="false">Conocer más +</button>
+          <div class="timeline-extra hidden">
+            <p>[Aquí irá información ampliada, fotografías o documentos relacionados.]</p>
+          </div>
+        </article>
+
+        <article class="timeline-item">
+          <p class="timeline-date">AÑO / FECHA</p>
+          <h3>Otro acontecimiento</h3>
+          <p>Breve descripción del acontecimiento.</p>
+          <button class="timeline-more" aria-expanded="false">Conocer más +</button>
+          <div class="timeline-extra hidden">
+            <p>[Aquí irá información ampliada, fotografías o documentos relacionados.]</p>
+          </div>
+        </article>
+
+        <article class="timeline-item">
+          <p class="timeline-date">AÑO / FECHA</p>
+          <h3>Un tercer acontecimiento</h3>
+          <p>Breve descripción del acontecimiento.</p>
+          <button class="timeline-more" aria-expanded="false">Conocer más +</button>
+          <div class="timeline-extra hidden">
+            <p>[Aquí irá información ampliada, fotografías o documentos relacionados.]</p>
+          </div>
+        </article>
+
+      </div>
+
+      <button class="secondary-button bottom-back" data-menu>← Volver al menú principal</button>
+    </main>
+
+    <footer class="institutional-footer">Sistema de Bibliotecas UC</footer>
+  </section>
+
+
+  <!-- 08. QUIÉNES SOMOS -->
+  <section id="about" class="screen">
+    <header class="institutional-header">
+      <img src="imagenes/LOGO-UC-AQUI.svg" alt="Pontificia Universidad Católica de Chile">
+      <p class="institutional-name">Gabinete Numismático UC<br>Biblioteca San Joaquín</p>
+    </header>
+
+    <main class="page-content">
+      <button class="secondary-button back-button" data-menu>← Volver al menú</button>
+
+      <div class="page-heading">
+        <p class="eyebrow">08 · Institución</p>
+        <h1>Quiénes somos</h1>
+        <p>Conoce a las instituciones que hacen posible esta exposición.</p>
+      </div>
+
+      <div class="institutional-card">
+        <h2>Gabinete Numismático UC</h2>
+        <p>[Aquí irá una breve presentación del Gabinete Numismático UC.]</p>
+        <br>
+        <h2>Biblioteca San Joaquín</h2>
+        <p>[Aquí irá una breve presentación de la Biblioteca San Joaquín.]</p>
+        <br>
+        <h2>Sistema de Bibliotecas UC</h2>
+        <p>[Aquí irá la información institucional y los créditos de la exposición.]</p>
+      </div>
+
+      <button class="secondary-button bottom-back" data-menu>← Volver al menú principal</button>
+    </main>
+
+    <footer class="institutional-footer">Pontificia Universidad Católica de Chile</footer>
+  </section>
+
+
+  <script>
+    /* =========================================
+       1. NAVEGACIÓN ENTRE PANTALLAS
+    ========================================= */
+
+    const cover = document.getElementById("cover");
+    const menu = document.getElementById("menu");
+    const screens = document.querySelectorAll(".screen");
+
+    function showScreen(screenId) {
+      screens.forEach(screen => {
+        screen.classList.remove("active");
+      });
+
+      const selectedScreen = document.getElementById(screenId);
+
+      if (selectedScreen) {
+        selectedScreen.classList.add("active");
+        window.scrollTo(0, 0);
+      }
+    }
+
+    function enterExhibition() {
+      if (!cover.classList.contains("active")) return;
+
+      cover.classList.add("fade-out");
+
+      window.setTimeout(() => {
+        cover.classList.remove("active");
+        cover.classList.remove("fade-out");
+        showScreen("menu");
+      }, 650);
+    }
+
+    document.getElementById("enterButton").addEventListener("click", (event) => {
+      event.stopPropagation();
+      enterExhibition();
+    });
+
+    cover.addEventListener("click", enterExhibition);
+
+    document.querySelectorAll("[data-screen]").forEach(button => {
+      button.addEventListener("click", () => {
+        showScreen(button.dataset.screen);
+      });
+    });
+
+    document.querySelectorAll("[data-menu]").forEach(button => {
+      button.addEventListener("click", () => {
+        showScreen("menu");
+      });
+    });
+
+
+    /* =========================================
+       2. FICHAS DE PIEZAS
+       REEMPLAZAR ESTOS DATOS MÁS ADELANTE
+    ========================================= */
+
+    const objects = [
+      {
+        title: "Nombre de la pieza 1",
+        date: "[Fecha]",
+        author: "[Autoría o procedencia]",
+        image: "imagenes/PIEZA-01-AQUI.jpg",
+        description: "[Aquí irá la descripción completa de la pieza.]"
+      },
+      {
+        title: "Nombre de la pieza 2",
+        date: "[Fecha]",
+        author: "[Autoría o procedencia]",
+        image: "imagenes/PIEZA-02-AQUI.jpg",
+        description: "[Aquí irá la descripción completa de la pieza.]"
+      },
+      {
+        title: "Nombre de la pieza 3",
+        date: "[Fecha]",
+        author: "[Autoría o procedencia]",
+        image: "imagenes/PIEZA-03-AQUI.jpg",
+        description: "[Aquí irá la descripción completa de la pieza.]"
+      }
+    ];
+
+    const objectDetail = document.getElementById("objectDetail");
+    const objectDetailContent = document.getElementById("objectDetailContent");
+
+    document.querySelectorAll("[data-object]").forEach(button => {
+      button.addEventListener("click", () => {
+        const item = objects[Number(button.dataset.object)];
+
+        objectDetailContent.innerHTML = `
+          <h2>${item.title}</h2>
+          <img src="${item.image}" alt="${item.title}">
+          <p><strong>Fecha:</strong> ${item.date}</p>
+          <p><strong>Autoría / procedencia:</strong> ${item.author}</p>
+          <br>
+          <p>${item.description}</p>
+        `;
+
+        objectDetail.classList.remove("hidden");
+        objectDetail.focus();
+        objectDetail.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+
+    document.getElementById("closeObjectDetail").addEventListener("click", () => {
+      objectDetail.classList.add("hidden");
+      document.getElementById("objectGallery").scrollIntoView({ behavior: "smooth" });
+    });
+
+
+    /* =========================================
+       3. FICHAS DE PERSONAJES Y VIDEOS
+    ========================================= */
+
+    const characters = [
+      {
+        name: "Nombre del personaje 1",
+        image: "imagenes/PERSONAJE-01-AQUI.jpg",
+        description: "[Aquí irá la historia del personaje.]",
+        video: ""
+      },
+      {
+        name: "Nombre del personaje 2",
+        image: "imagenes/PERSONAJE-02-AQUI.jpg",
+        description: "[Aquí irá la historia del personaje.]",
+        video: ""
+      }
+    ];
+
+    const characterDetail = document.getElementById("characterDetail");
+    const characterDetailContent = document.getElementById("characterDetailContent");
+
+    document.querySelectorAll("[data-character]").forEach(button => {
+      button.addEventListener("click", () => {
+        const person = characters[Number(button.dataset.character)];
+
+        const videoHTML = person.video
+          ? `<video controls playsinline width="100%">
+               <source src="${person.video}" type="video/mp4">
+               Tu navegador no puede reproducir este video.
+             </video>`
+          : `<div class="timeline-extra">[Aquí se incorporará el video del personaje.]</div>`;
+
+        characterDetailContent.innerHTML = `
+          <h2>${person.name}</h2>
+          <img src="${person.image}" alt="${person.name}">
+          <p>${person.description}</p>
+          <br>
+          ${videoHTML}
+          <br>
+          <details>
+            <summary>Leer transcripción del video</summary>
+            <p>[Aquí irá la transcripción del video.]</p>
+          </details>
+        `;
+
+        characterDetail.classList.remove("hidden");
+        characterDetail.focus();
+        characterDetail.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+
+    document.getElementById("closeCharacterDetail").addEventListener("click", () => {
+      characterDetail.classList.add("hidden");
+      characterDetail.querySelectorAll("video").forEach(video => video.pause());
+      characterDetail.scrollIntoView({ behavior: "smooth" });
+    });
+
+
+    /* =========================================
+       4. TARJETAS ¿SABÍAS QUE...?
+    ========================================= */
+
+    const factCards = document.querySelectorAll(".fact-card");
+
+    factCards.forEach(card => {
+      card.addEventListener("click", () => {
+        const isAlreadyOpen = card.classList.contains("is-flipped");
+
+        factCards.forEach(otherCard => {
+          otherCard.classList.remove("is-flipped");
+          otherCard.setAttribute("aria-pressed", "false");
+        });
+
+        if (!isAlreadyOpen) {
+          card.classList.add("is-flipped");
+          card.setAttribute("aria-pressed", "true");
+        }
+      });
+    });
+
+
+    /* =========================================
+       5. TRIVIA
+       IMPORTANTE: PREGUNTAS DE EJEMPLO.
+       REEMPLAZAR POR PREGUNTAS HISTÓRICAS REALES.
+       "correct" indica la alternativa correcta:
+       0 = primera, 1 = segunda, 2 = tercera.
+    ========================================= */
+
+    const questions = [
+      {
+        question: "Pregunta de ejemplo número uno",
+        options: ["Alternativa A", "Alternativa B", "Alternativa C"],
+        correct: 0,
+        explanation: "[Aquí irá una breve explicación de la respuesta.]"
+      },
+      {
+        question: "Pregunta de ejemplo número dos",
+        options: ["Alternativa A", "Alternativa B", "Alternativa C"],
+        correct: 1,
+        explanation: "[Aquí irá una breve explicación de la respuesta.]"
+      },
+      {
+        question: "Pregunta de ejemplo número tres",
+        options: ["Alternativa A", "Alternativa B", "Alternativa C"],
+        correct: 2,
+        explanation: "[Aquí irá una breve explicación de la respuesta.]"
+      },
+      {
+        question: "Pregunta de ejemplo número cuatro",
+        options: ["Alternativa A", "Alternativa B", "Alternativa C"],
+        correct: 0,
+        explanation: "[Aquí irá una breve explicación de la respuesta.]"
+      },
+      {
+        question: "Pregunta de ejemplo número cinco",
+        options: ["Alternativa A", "Alternativa B", "Alternativa C"],
+        correct: 1,
+        explanation: "[Aquí irá una breve explicación de la respuesta.]"
+      }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+    let answered = false;
+
+    const quizQuestion = document.getElementById("quizQuestion");
+    const quizOptions = document.getElementById("quizOptions");
+    const quizFeedback = document.getElementById("quizFeedback");
+    const quizCounter = document.getElementById("quizCounter");
+    const quizProgress = document.getElementById("quizProgress");
+    const nextQuestionButton = document.getElementById("nextQuestion");
+
+    function renderQuestion() {
+      answered = false;
+
+      const item = questions[currentQuestion];
+
+      quizCounter.textContent = `Pregunta ${currentQuestion + 1} de ${questions.length}`;
+      quizProgress.style.width = `${(currentQuestion / questions.length) * 100}%`;
+      quizQuestion.textContent = item.question;
+      quizFeedback.textContent = "";
+      nextQuestionButton.classList.add("hidden");
+      quizOptions.innerHTML = "";
+
+      item.options.forEach((option, index) => {
+        const button = document.createElement("button");
+        button.className = "quiz-option";
+        button.textContent = option;
+
+        button.addEventListener("click", () => selectAnswer(index));
+
+        quizOptions.appendChild(button);
+      });
+    }
+
+    function selectAnswer(selectedIndex) {
+      if (answered) return;
+      answered = true;
+
+      const item = questions[currentQuestion];
+      const optionButtons = quizOptions.querySelectorAll("button");
+
+      optionButtons.forEach((button, index) => {
+        button.disabled = true;
+
+        if (index === item.correct) {
+          button.classList.add("correct");
+        }
+
+        if (index === selectedIndex && selectedIndex !== item.correct) {
+          button.classList.add("incorrect");
+        }
+      });
+
+      if (selectedIndex === item.correct) {
+        score++;
+        quizFeedback.textContent = "¡Correcto! " + item.explanation;
+      } else {
+        quizFeedback.textContent = "No es la alternativa correcta. " + item.explanation;
+      }
+
+      nextQuestionButton.textContent =
+        currentQuestion === questions.length - 1
+          ? "Ver resultado →"
+          : "Siguiente pregunta →";
+
+      nextQuestionButton.classList.remove("hidden");
+    }
+
+    nextQuestionButton.addEventListener("click", () => {
+      currentQuestion++;
+
+      if (currentQuestion < questions.length) {
+        renderQuestion();
+      } else {
+        showQuizResult();
+      }
+    });
+
+    function showQuizResult() {
+      document.getElementById("quizGame").classList.add("hidden");
+      document.getElementById("quizResult").classList.remove("hidden");
+
+      document.getElementById("resultScore").textContent =
+        `${score} de ${questions.length} respuestas correctas`;
+
+      let message = "";
+
+      if (score <= 1) {
+        message = "¡Este es el comienzo de tu recorrido!";
+      } else if (score === 2) {
+        message = "¡Vas descubriendo nuevas historias!";
+      } else if (score === 3) {
+        message = "¡Muy buen conocimiento!";
+      } else if (score === 4) {
+        message = "¡Casi lo sabes todo!";
+      } else {
+        message = "¡Experta en la historia!";
+      }
+
+      document.getElementById("resultMessage").textContent = message;
+      quizProgress.style.width = "100%";
+    }
+
+    function restartQuiz() {
+      currentQuestion = 0;
+      score = 0;
+
+      document.getElementById("quizResult").classList.add("hidden");
+      document.getElementById("quizGame").classList.remove("hidden");
+
+      renderQuestion();
+    }
+
+    document.getElementById("restartQuiz").addEventListener("click", restartQuiz);
+
+    renderQuestion();
+
+
+    /* =========================================
+       6. LÍNEA DE TIEMPO: CONOCER MÁS
+    ========================================= */
+
+    document.querySelectorAll(".timeline-more").forEach(button => {
+      button.addEventListener("click", () => {
+        const extra = button.nextElementSibling;
+        const isOpen = !extra.classList.contains("hidden");
+
+        extra.classList.toggle("hidden");
+        button.setAttribute("aria-expanded", String(!isOpen));
+        button.textContent = isOpen ? "Conocer más +" : "Mostrar menos −";
+      });
+    });
+
+  </script>
+
+</body>
+</html>
