@@ -216,7 +216,7 @@
       position: fixed;
       inset: 0;
       z-index: 20;
-      display: flex;
+      display: none; /* solo se muestra con la clase .active */
       align-items: center;
       justify-content: center;
       overflow: hidden;
@@ -468,12 +468,19 @@
     }
 
     .fact-card {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: none;
+      text-align: left;
       min-height: 270px;
       perspective: 1000px;
       cursor: pointer;
     }
 
     .fact-inner {
+      display: block;
       position: relative;
       width: 100%;
       height: 270px;
@@ -507,7 +514,8 @@
       background: var(--lavanda);
     }
 
-    .fact-front p {
+    .fact-front-text {
+      display: block;
       padding: 0.8rem;
       color: var(--purpura);
       font-family: var(--serif);
@@ -522,13 +530,15 @@
       color: white;
     }
 
-    .fact-back h3 {
+    .fact-title {
+      display: block;
       margin-bottom: 0.6rem;
       font-family: var(--serif);
       font-size: 1.5rem;
     }
 
-    .fact-back p {
+    .fact-text {
+      display: block;
       font-size: 0.9rem;
     }
 
@@ -761,7 +771,7 @@
         font-size: 1.15rem;
       }
 
-      .fact-front p {
+      .fact-front-text {
         font-size: 1.05rem;
       }
 
@@ -769,11 +779,11 @@
         padding: 0.8rem;
       }
 
-      .fact-back h3 {
+      .fact-title {
         font-size: 1.2rem;
       }
 
-      .fact-back p {
+      .fact-text {
         font-size: 0.78rem;
       }
     }
@@ -1132,12 +1142,12 @@
           <span class="fact-inner">
             <span class="fact-front">
               <img src="imagenes/DATO-01-AQUI.jpg" alt="">
-              <span class="fact-front p">¿Sabías que...?<br>Descubre más</span>
+              <span class="fact-front-text">¿Sabías que...?<br>Descubre más</span>
             </span>
             <span class="fact-back">
               <span>
-                <strong class="serif">Un dato sorprendente</strong>
-                <span>Aquí irá la explicación del dato histórico.</span>
+                <strong class="serif fact-title">Un dato sorprendente</strong>
+                <span class="fact-text">Aquí irá la explicación del dato histórico.</span>
               </span>
             </span>
           </span>
@@ -1147,12 +1157,12 @@
           <span class="fact-inner">
             <span class="fact-front">
               <img src="imagenes/DATO-02-AQUI.jpg" alt="">
-              <span class="fact-front p">¿Sabías que...?<br>Descubre más</span>
+              <span class="fact-front-text">¿Sabías que...?<br>Descubre más</span>
             </span>
             <span class="fact-back">
               <span>
-                <strong class="serif">Una historia poco conocida</strong>
-                <span>Aquí irá la explicación del dato histórico.</span>
+                <strong class="serif fact-title">Una historia poco conocida</strong>
+                <span class="fact-text">Aquí irá la explicación del dato histórico.</span>
               </span>
             </span>
           </span>
@@ -1162,12 +1172,12 @@
           <span class="fact-inner">
             <span class="fact-front">
               <img src="imagenes/DATO-03-AQUI.jpg" alt="">
-              <span class="fact-front p">¿Sabías que...?<br>Descubre más</span>
+              <span class="fact-front-text">¿Sabías que...?<br>Descubre más</span>
             </span>
             <span class="fact-back">
               <span>
-                <strong class="serif">Un detalle inesperado</strong>
-                <span>Aquí irá la explicación del dato histórico.</span>
+                <strong class="serif fact-title">Un detalle inesperado</strong>
+                <span class="fact-text">Aquí irá la explicación del dato histórico.</span>
               </span>
             </span>
           </span>
